@@ -1,0 +1,47 @@
+# EnergyReasoner 训练环境依赖
+#
+# 适用环境：
+#   - Python 3.11 或 3.12
+#   - Linux / Windows
+#   - A800、RTX 4090 等 CUDA GPU
+#
+# 重要说明：
+#   1. GPU 机器请保留镜像自带的 PyTorch / CUDA，不要在这里安装 torch。
+#   2. 本文件只安装上层训练库，避免破坏镜像的 CUDA 环境。
+#   3. 本地 CPU 环境如果需要完整复现，可单独安装 CPU 版 torch。
+#   4. 先确认 torch 可用，再安装本文件：
+#        python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+#
+# 安装：
+#   python -m pip install -r requirements-training.txt
+#
+# 本地 CPU 环境额外安装（可选）：
+#   pip install torch==2.15.0
+#
+# torch 说明：
+#   AutoDL A800 镜像通常自带 torch 2.8.0+cu128，不要用本文件覆盖。
+#   torch==2.15.0
+#
+# 模型与训练：
+transformers==4.51.3      # Qwen 模型、Tokenizer、Trainer
+peft==0.15.2              # LoRA / PEFT
+trl==0.17.0               # GRPO 训练
+datasets==3.6.0           # 数据集与 Arrow 存储
+accelerate==1.7.0         # 分布式与混合精度
+tokenizers==0.21.4        # Qwen tokenizer
+safetensors==0.8.0        # 安全权重格式
+huggingface-hub==0.36.2   # Hugging Face 模型下载
+
+# 数值与数据处理：
+numpy==2.4.6
+pandas==3.1.1
+pyarrow==26.0.1
+
+# 图表与结果分析：
+matplotlib==3.11.2
+
+# 可选：从 ModelScope 下载 Qwen 模型
+# modelscope
+
+# 可选：本地 CPU 环境
+# torch==2.15.0
