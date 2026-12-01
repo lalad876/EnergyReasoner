@@ -1,0 +1,34 @@
+{
+  "battery": {
+    "rated_power_kw": 200.0,
+    "capacity_kwh": 800.0,
+    "soc_min": 0.1,
+    "soc_max": 0.9,
+    "eta_charge": 0.9,
+    "eta_discharge": 0.9,
+    "initial_soc": 0.5,
+    "dt_hours": 1.0
+  },
+  "reward": {
+    "curtailment_penalty_eur_per_kwh": 0.05,
+    "violation_penalty_eur_per_kwh": 1.0,
+    "unserved_load_penalty_eur_per_kwh": 10.0,
+    "degradation_cost_eur_per_kwh": 0.015
+  },
+  "pv_kwp": 400.0,
+  "pv_inverter_kw": 360.0,
+  "wind_rated_kw": 200.0,
+  "load_max_kw": 500.0,
+  "clip_load_to_max": true,
+  "grid_import_max_kw": 700.0,
+  "grid_export_max_kw": 300.0,
+  "wind_profile_cap": 1.0,
+  "price_mode": "tou",
+  "tou_tariff_path": "configs/tariff_tou.json",
+  "buy_markup_eur_per_kwh": 0.1,
+  "sell_price_ratio": 1.0,
+  "fixed_buy_eur_per_kwh": 0.16,
+  "fixed_sell_eur_per_kwh": 0.06,
+  "price_splice_utc": "2018-10-01",
+  "load_scale_years": [2015, 2016, 2017]
+}
